@@ -1,0 +1,68 @@
+<% @posts.each do |post| %>
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <!-- Top Bar: Username + Timestamp + Three Dots -->
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h6 class="mb-0 fw-bold"><%= post.user.username %></h6>
+          <small class="text-muted"><%= time_ago_in_words(post.created_at) %> ago</small>
+        </div>
+
+        <!-- Three-dot dropdown menu -->
+      <% if current_user == post.user %>
+        <div class="dropdown">
+          <button class="btn btn-sm" type="button" id="dropdownMenu<%= post.id %>" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-three-dots-vertical"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenu<%= post.id %>">
+            <li><%= link_to "Show", post_path(post), class: "dropdown-item" %></li>
+            <li><%= link_to "Edit", edit_post_path(post), class: "dropdown-item" %></li>
+            <li>
+              <%= button_to "Delete", post_path(post), method: :delete,
+                  data: { turbo_confirm: "Are you sure?" },
+                  class: "dropdown-item text-danger",
+                  form: { data: { turbo: false } } %>
+            </li>
+          </ul>
+        </div>
+        <%end%>
+      </div>
+     
+
+      <!-- Post Content -->
+      <div class="mt-3">
+        <h5 class="card-title"><%= post.name %></h5>
+        <p class="card-text"><%= post.body %></p>
+
+        <% if post.featured_image.attached? %>
+          <div class="text-center mt-3">
+            <%= image_tag post.featured_image.variant(resize_to_limit: [1200, 630]), class: "img-fluid rounded shadow-sm" %>
+          </div>
+        <% end %>
+
+        <!-- Like button wrapper for Turbo Stream -->
+        <div id="post_<%= post.id %>_like_button">
+          <%= render partial: "likes/like_button", locals: { post: post } %>
+        </div>
+
+        <small>
+        <%= link_to pluralize(post.likes.count, "like"), post_likes_path(post), 
+                    data: { turbo_frame: "likes_modal", turbo_stream: true }, 
+                    class: "text-body text-decoration-none" %>
+        </small>
+
+    
+
+     
+
+
+
+
+
+
+
+      </div>
+    </div>
+  </div>
+<% end %>
+

@@ -1,0 +1,37 @@
+<% if @comment.parent_id.present? %>
+  <!-- Append the reply to the parent's replies frame -->
+  <turbo-stream target="replies_<%= @comment.parent_id %>" action="append">
+    <template>
+      <%= render partial: "comments/comment", formats: [:html], locals: { post: @post, comment: @comment } %>
+    </template>
+  </turbo-stream>
+
+  <!-- Replace reply form with Reply button -->
+  <turbo-stream target="reply_form_<%= @comment.parent_id %>" action="replace">
+    <template>
+      <turbo-frame id="reply_form_<%= @comment.parent_id %>">
+        <%= link_to "Reply",
+            new_post_comment_path(@post, parent_id: @comment.parent_id),
+            data: { turbo_frame: "reply_form_#{@comment.parent_id}" },
+            class: "btn btn-sm btn-outline-primary" %>
+      </turbo-frame>
+    </template>
+  </turbo-stream>
+
+<% else %>
+  <!-- Append a new top-level comment -->
+  <turbo-stream target="comments" action="append">
+    <template>
+      <%= render partial: "comments/comment", formats: [:html], locals: { post: @post, comment: @comment } %>
+    </template>
+  </turbo-stream>
+
+  <!-- Replace new_comment_form with the "Add Comment" button -->
+  <turbo-stream target="new_comment_form" action="replace">
+    <template>
+      <turbo-frame id="new_comment_form">
+        <%= link_to "Add Comment", new_post_comment_path(@post), data: { turbo_frame: "new_comment_form" }, class: "btn btn-primary" %>
+      </turbo-frame>
+    </template>
+  </turbo-stream>
+<% end %>

@@ -1,0 +1,64 @@
+<div class="row">
+  <div class="col-9">
+    <table class="table table-bordered table-hover stock-table">
+      <thead>
+        <tr>
+          <th scope="col">Id</th>
+          <th scope="col">Email</th>
+          <th scope="col">Username</th>
+          <th scope="col">First Name</th>
+          <th scope="col">Last Name</th>
+          <% if current_user.admin? %>
+            <th scope="col">Action</th>
+          <%end%>
+          <th scope="col">friends</th>
+          
+          
+        </tr>
+      </thead>
+      <tbody class="table-group-divider">
+        <% @users.each do |user| %>
+          <tr>
+            
+            <td><%= user.id %></td>
+            <td><%= user.email %></td>
+            <td><%= user.username %></td>
+            <td><%= user.first_name %></td>
+            <td><%= user.last_name %></td>
+            <% if current_user.admin? %>
+                <td>
+                    <% if user != current_user %>
+                        <div class="d-flex gap-2">
+                            <%= button_to "Delete", user_path(user), method: :delete, 
+                                data: { turbo_confirm: "Are you sure?" },
+                                class: "btn btn-danger" %>
+
+                            <%= link_to "View Posts",posts_path(user_id: user.id) ,  class: "btn btn-outline-primary" %>
+                        </div>
+                    <% end %>
+                </td>
+            <% end %>
+            <td><% if current_user == user %>
+                  <%= button_to 'View Posts', user_posts_path(user) , method: :get , class: "btn btn-sm btn-primary" %>
+                <%else%>
+
+                  <% if current_user != user %>
+                      <% if current_user.following?(user) %>
+                          <%= button_to 'Unfollow', unfollow_user_path(user), method: :delete, class: "btn btn-sm btn-danger" %>
+                      <% else %>
+                          <%= button_to 'Follow', follow_user_path(user), method: :post, class: "btn btn-sm btn-primary" %>
+                      <% end %>
+                  <% end %>
+                  <% if current_user.following?(user) %>
+                    <%= button_to 'View Posts', user_posts_path(user), method: :get, class: "btn btn-sm btn-primary" %>
+                  <% end %>
+                <% end %>
+
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+

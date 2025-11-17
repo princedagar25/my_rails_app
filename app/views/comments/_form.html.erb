@@ -1,0 +1,13 @@
+<turbo-frame id="<%= comment.parent_id.present? ? "reply_form_#{comment.parent_id}" : "new_comment_form" %>">
+  <%= form_with model: [post, comment], data: { turbo_frame: "new_comment_form" } do |f| %>
+    <% if comment.parent_id.present? %>
+      <%= f.hidden_field :parent_id %>
+    <% end %>
+
+    <div class="mb-2">
+      <%= f.text_area :content, class: "form-control", placeholder: "Write your comment..." %>
+    </div>
+
+    <%= f.submit "Post", class: "btn btn-sm btn-primary" %>
+  <% end %>
+</turbo-frame>

@@ -1,0 +1,8 @@
+<div id="comments">
+  <% comments.each do |comment| %>
+    <%= render partial: "comments/comment", locals: { comment: comment, post: post } %>
+  <% end %>
+</div>
+<turbo-frame id="new_comment_form">
+  <%= link_to "Add Comment", new_post_comment_path(@post), data: { turbo_frame: "new_comment_form" }, class: "btn btn-primary" %>
+</turbo-frame>

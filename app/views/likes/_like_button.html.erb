@@ -1,0 +1,19 @@
+<div id="post_<%= post.id %>_like_button" class="d-flex align-items-center gap-2">
+  <% if current_user.liked_posts.include?(post) %>
+    <%= button_to post_like_path(post), method: :delete, data: { turbo_stream: true }, class: "btn btn-danger btn-sm" do %>
+      ❤️ 
+    <% end %>
+  <% else %>
+    <%= button_to post_like_path(post), method: :post, data: { turbo_stream: true }, class: "btn btn-outline-primary btn-sm" do %>
+      🤍 
+    <% end %>
+  <% end %>
+
+  <%= link_to "💬", post_comments_path(post),
+        class: "btn btn-outline-secondary btn-sm",
+        data: {
+          turbo_frame: "comment_modal",
+          turbo_stream: true
+        } %>
+</div>
+

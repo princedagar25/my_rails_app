@@ -1,0 +1,21 @@
+<div class="modal fade show d-block" id="commentModal" tabindex="-1" role="dialog" aria-modal="true" style="background-color: rgba(0, 0, 0, 0.5);">
+  <div class="modal-dialog modal-lg" role="document">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">Comments</h5>
+        <button type="button" class="btn-close" aria-label="Close" onclick="closeModal()"></button>
+      </div>
+
+      <div class="modal-body">
+        <%= render partial: "comments/index", locals: { post: post, comments: post.comments.where(parent_id: nil) } %>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop fade show"></div>
+
+
+

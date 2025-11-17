@@ -1,0 +1,24 @@
+<%= form_with model: @post, local: true do |form| %>
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control", placeholder: "Enter post title" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :body, class: "form-label" %>
+    <%= form.text_area :body, rows: 4, class: "form-control", placeholder: "Enter post body" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :featured_image, style: "display: block" %>
+    <%= form.file_field :featured_image, accept: "image/*" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.submit "Submit", class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<div class="mb-3">
+    <%= link_to "Back" , root_path  %>
+</div>

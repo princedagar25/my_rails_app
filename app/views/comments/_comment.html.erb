@@ -1,0 +1,42 @@
+<turbo-frame id="comment_<%= comment.id %>">
+  <div class="card mb-3 ms-<%= comment.parent_id.present? ? 4 : 0 %>">
+    <div class="card-body d-flex justify-content-between align-items-start">
+      <div>
+        <!-- Author -->
+        <h5 class="card-title mb-1">
+          <i class="bi bi-person-circle"></i> <%= comment.user.username %>
+        </h5>
+
+        <!-- Content -->
+        <p class="card-text"><%= comment.content %></p>
+      </div>
+
+      <% if comment.user == current_user || comment.post.user == current_user %>
+        <div class="dropdown ms-3">
+          <button class="btn btn-sm btn-light" type="button" id="dropdownMenu<%= comment.id %>" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-three-dots-vertical"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownMenu<%= comment.id %>">
+            <li><%= link_to "Edit", edit_post_comment_path(post, comment), class: "dropdown-item" %></li>
+            <li><%= button_to "Delete", post_comment_path(post, comment), method: :delete, data: { turbo_confirm: "Are you sure?" }, class: "dropdown-item text-danger" %></li>
+          </ul>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Replies area -->
+    <turbo-frame id="replies_<%= comment.id %>">
+      <% comment.replies.each do |reply| %>
+        <%= render partial: "comments/comment", locals: { comment: reply, post: post } %>
+      <% end %>
+    </turbo-frame>
+
+    <!-- Reply form or Reply button -->
+    <turbo-frame id="reply_form_<%= comment.id %>">
+      <%= link_to "Reply",
+          new_post_comment_path(post, parent_id: comment.id),
+          data: { turbo_frame: "reply_form_#{comment.id}", turbo_prefetch: false },
+          class: "btn btn-sm btn-outline-primary mt-1" %>
+    </turbo-frame>
+  </div>
+</turbo-frame>
